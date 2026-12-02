@@ -5,3 +5,4 @@ bench.spv
 .adb_bench_tmp/
 tmp/
 *.svg
+*.log
