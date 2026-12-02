@@ -6,7 +6,7 @@ Benchmark compute Vulkan untuk driver Android (`.zip` / `.so`) via **ADB (Window
 
 - **Python 3**
 - **PC (Windows/Linux)**: butuh **ADB** — [Download Platform Tools](https://developer.android.com/studio/releases/platform-tools) ([Windows](https://dl.google.com/android/repository/platform-tools-latest-windows.zip) | [Linux](https://dl.google.com/android/repository/platform-tools-latest-linux.zip)) dan aktifkan **USB Debugging** di HP.
-- **Termux (HP)**: `pkg install python clang shaderc vulkan-headers`
+- **Termux (HP)**: `git`, `python`, `clang`, `shaderc`, `vulkan-headers` + izin akses storage (`/sdcard`).
 
 ## Cara Pakai
 
@@ -22,12 +22,22 @@ python bench.py path/ke/folder_driver
 ```
 
 ### Termux (langsung di HP)
-```bash
-mkdir -p ~/drv_bench
-clang -O2 vk_bench.c -o ~/drv_bench/vk_bench -ldl
-glslc bench.comp -o ~/drv_bench/bench.spv
-python bench.py
-```
+
+1. Izinkan akses storage HP dan install dependensi:
+   ```bash
+   termux-setup-storage
+   pkg update && pkg install -y git python clang shaderc vulkan-headers
+   ```
+2. Clone repo, compile engine, lalu jalankan:
+   ```bash
+   git clone https://github.com/keep-xylent/mali-bench.git
+   cd mali-bench
+   mkdir -p ~/drv_bench
+   clang -O2 vk_bench.c -o ~/drv_bench/vk_bench -ldl
+   glslc bench.comp -o ~/drv_bench/bench.spv
+   python bench.py
+   ```
+3. Pilih folder driver `.zip`/`.so` yang terdeteksi di `/sdcard`, atau tekan `[B]` untuk jelajah folder manual.
 
 ## Output
 
