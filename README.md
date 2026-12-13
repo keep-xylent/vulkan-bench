@@ -1,4 +1,4 @@
-# mali-bench
+# vulkan-bench
 
 Benchmark compute Vulkan untuk driver Android (`.zip` / `.so`) via **ADB (Windows/Linux)** atau langsung di **Termux**.
 
